@@ -8,6 +8,9 @@ set -uo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 zc="${ZEROCLAW_BIN:-zeroclaw}"
+# Skills reach an agent only through its skill bundle; without --agent/--bundle they land in the
+# global dir, which `skills list` shows but the agent never loads.
+if [[ -n "${ZEROCLAW_BUNDLE:-}" ]]; then target=(--bundle "$ZEROCLAW_BUNDLE"); else target=(--agent "${ZEROCLAW_AGENT:-ferry}"); fi
 failed=0
 
 command -v "$zc" >/dev/null || { echo "zeroclaw not found (set ZEROCLAW_BIN)" >&2; exit 1; }
@@ -19,8 +22,8 @@ fi
 install_dir() {  # $1 = directory containing SKILL.md
   local dir="$1" name
   name="$(basename "$dir")"
-  "$zc" skills remove "$name" >/dev/null 2>&1 || true
-  if "$zc" skills install "$dir"; then
+  { "$zc" skills remove "$name" "${target[@]}" || "$zc" skills remove "$name"; } >/dev/null 2>&1 || true
+  if "$zc" skills install "${target[@]}" "$dir"; then
     echo "ok    $name  ($dir)"
   else
     echo "FAIL  $name  ($dir)" >&2
@@ -53,7 +56,7 @@ while IFS= read -r line || [[ -n "$line" ]]; do
   [[ -z "$line" ]] && continue
   case "$line" in
     http://*|https://*|git@*)
-      if "$zc" skills install "$line"; then echo "ok    $line"; else echo "FAIL  $line" >&2; failed=$((failed + 1)); fi
+      if "$zc" skills install "${target[@]}" "$line"; then echo "ok    $line"; else echo "FAIL  $line" >&2; failed=$((failed + 1)); fi
       ;;
     *)
       if [[ -d "$line" ]]; then install_tree "$line"; else echo "skip  $line (not found)" >&2; fi
