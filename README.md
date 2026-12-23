@@ -23,6 +23,7 @@ quietly going along.
 | `implement-task` | One task end to end, sub-agents for bounded pieces, verified against acceptance criteria. |
 | `review` | Ranked findings on spec, decisions, correctness, tests, security, simplicity. |
 | `skills-sync` | ferry updates its own skills from this repo. |
+| `my-money` | Expenses in Actual Budget: bank statement imports, cash entries, category review, money questions. Needs the `~/projects/my-money` project on the server. |
 
 Typical flow: `project-kickoff` → `to-plan` → `to-tasks` → `implement-task` → `review`, with
 `grilling` and `challenge` whenever a decision comes up.

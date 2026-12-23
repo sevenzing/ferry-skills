@@ -5,5 +5,5 @@
 #   - a URL                            -> passed to `zeroclaw skills install` as is
 # Paths are on tachka (the box ferry runs on). Missing paths are skipped with a warning.
 
-# rsifter keeps its own skills next to its code (my-money and friends).
+# rsifter keeps its own skills next to its code.
 /home/ferry/projects/rsifter/skills
