@@ -1,0 +1,9 @@
+# Extra skills installed by scripts/sync-skills.sh, in addition to skills/ in this repo.
+# One source per line: a local directory or a git/GitHub URL.
+#   - a directory with SKILL.md        -> installed as one skill
+#   - a directory with */SKILL.md      -> every subdirectory with a SKILL.md is installed
+#   - a URL                            -> passed to `zeroclaw skills install` as is
+# Paths are on tachka (the box ferry runs on). Missing paths are skipped with a warning.
+
+# rsifter keeps its own skills next to its code (my-money and friends).
+/home/ferry/projects/rsifter/skills
