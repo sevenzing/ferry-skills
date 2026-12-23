@@ -64,6 +64,17 @@ while IFS= read -r line || [[ -n "$line" ]]; do
   esac
 done < "$repo/sources.txt"
 
+# agent/AGENTS.md -> the agent's workspace (short standing instructions, loaded every turn).
+workspace="${ZEROCLAW_WORKSPACE:-$HOME/.zeroclaw/agents/${ZEROCLAW_AGENT:-ferry}/workspace}"
+if [[ -f "$repo/agent/AGENTS.md" ]]; then
+  if [[ -d "$workspace" ]]; then
+    if cmp -s "$repo/agent/AGENTS.md" "$workspace/AGENTS.md"; then echo "same  AGENTS.md"
+    else install -m 0644 "$repo/agent/AGENTS.md" "$workspace/AGENTS.md" && echo "ok    AGENTS.md -> $workspace"; fi
+  else
+    echo "skip  AGENTS.md ($workspace not found; set ZEROCLAW_WORKSPACE)" >&2
+  fi
+fi
+
 echo
 "$zc" skills list || true
 [[ $failed -eq 0 ]] || { echo "$failed skill(s) failed to install" >&2; exit 1; }
