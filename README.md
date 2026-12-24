@@ -24,7 +24,7 @@ quietly going along.
 | `review` | Ranked findings on spec, decisions, correctness, tests, security, simplicity. |
 | `skills-sync` | ferry updates its own skills from this repo. |
 | `infra` | How tachka is laid out: where projects go, mise/uv for project dependencies, a PR to sevenzing/infra for anything that needs root. |
-| `my-money` | Expenses in Actual Budget: bank statement imports, cash entries, category review, money questions. Needs the `~/projects/my-money` project on the server. |
+| `my-money` | Expenses in Actual Budget: bank statement imports, cash entries, category review, money questions. Needs the `/home/ferry/projects/my-money` project on the server. |
 
 `agent/AGENTS.md` is ferry's own standing instructions (a few lines, loaded every turn). `sync-skills.sh`
 copies it into the agent's workspace. Keep it tiny; everything else belongs in a skill.
