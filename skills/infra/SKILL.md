@@ -10,10 +10,12 @@ summary is not enough or seems out of date; if they disagree, the doc wins.
 
 ## Where things go
 
-- Your workspace (`~/.zeroclaw/...`) is your own scratch space.
-- A project that has value outside you lives in `~/projects/<name>`, even if you created it.
+- Your workspace (`/home/ferry/.zeroclaw/...`) is your own scratch space.
+- A project that has value outside you lives in `/home/ferry/projects/<name>`, even if you created it.
   Ask the user for a name before creating one.
-- Never put projects inside `~/.zeroclaw`.
+- Never put projects inside `/home/ferry/.zeroclaw`.
+- Always write absolute paths (`/home/ferry/...`) in commands, never `~`: the security policy
+  checks paths literally and blocks `~/...` as outside the allowed roots.
 
 ## Installing things
 
@@ -29,7 +31,8 @@ Decide the layer first:
    - Commit lockfiles when the project is a git repo.
 2. **System change** (apt packages, users, firewall, ports, Caddy sites, docker stacks, anything
    that needs root): you can't and must not do it on the server. Prepare a branch and PR in
-   sevenzing/infra with the change, explain why in the PR, and tell the user. The user reviews,
+   sevenzing/infra (clone `git@github.com:sevenzing/infra.git` into `/home/ferry/projects/infra`
+   if it isn't there; open the PR with `gh pr create`), explain why in the PR, and tell the user. The user reviews,
    merges and runs Ansible.
 3. **A service for a project** (database, background process with a port, a domain): system
    change, so a PR to infra, usually a new stack in `stacks/`.
